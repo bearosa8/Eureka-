@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viajes al Milímetro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f9f3ef;
+   <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viajes al Milímetro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f9f3ef;
+            color: #5a4634;
+        }
+        header {
+            background-color: #d4a373;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 1rem;
+        }
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 1rem;
+        }
+        select, input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.3rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #d4a373;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #b07b52;
+        }
+        .price {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        /* Botón flotante WhatsApp */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            text-decoration: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Viajes al Milímetro</h1>
+        <p>Planifica tu viaje perfecto, sin perder ni un minuto</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Calcula tu viaje</h2>
+            <label for="paquete">Elige paquete:</label>
+            <select id="paquete">
+                <option value="60">Económico - 60€/día</option>
+                <option value="90">Premium - 90€/día</option>
+                <option value="40">Exprés - 40€/día</option>
+            </select>
+
+            <label for="dias">Número de días:</label>
+            <input type="number" id="dias" min="1" value="1">
+
+            <div class="price" id="total">Total: 60€</div>
+        </div>
+
+        <div class="card">
+            <h2>Reserva ahora</h2>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email">
+
+            <label for="mensaje">Detalles del viaje:</label>
+            <input type="text" id="mensaje" placeholder="Ej: Quiero el paquete Premium del 10 al 15 de agosto">
+
+            <button onclick="enviarReserva()">Enviar por WhatsApp</button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/34600000000" class="whatsapp-btn" target="_blank">💬</a>
+
+    <script>
+        const paquete = document.getElementById('paquete');
+        const dias = document.getElementById('dias');
+        const total = document.getElementById('total');
+
+        function calcularPrecio() {
+            let precioDia = parseFloat(paquete.value);
+            let numDias = parseInt(dias.value) || 1;
+            let precioTotal = precioDia * numDias;
+            total.textContent = `Total: ${precioTotal}€`;
+        }
+
+        paquete.addEventListener('change', calcularPrecio);
+        dias.addEventListener('input', calcularPrecio);
+
+        function enviarReserva() {
+            let nombre = document.getElementById('nombre').value;
+            let email = document.getElementById('email').value;
+            let mensaje = document.getElementById('mensaje').value;
+            let texto = `Hola, soy ${nombre}. Mi email es ${email}. Detalles: ${mensaje}`;
+
+            let numero = "34600000000"; // Cambia a tu número de WhatsApp
+            window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank');
+        }
+
+        calcularPrecio();
+    </script>
+</body>
+</html>
+color: #5a4634;
+        }
+        header {
+            background-color: #d4a373;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 1rem;
+        }
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 1rem;
+        }
+        select, input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.3rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+        button {
+            background-color: #d4a373;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #b07b52;
+        }
+        .price {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        /* Botón flotante WhatsApp */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            text-decoration: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Viajes al Milímetro</h1>
+        <p>Planifica tu viaje perfecto, sin perder ni un minuto</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Calcula tu viaje</h2>
+            <label for="paquete">Elige paquete:</label>
+            <select id="paquete">
+                <option value="60">Económico - 60€/día</option>
+                <option value="90">Premium - 90€/día</option>
+                <option value="40">Exprés - 40€/día</option>
+            </select>
+
+            <label for="dias">Número de días:</label>
+            <input type="number" id="dias" min="1" value="1">
+
+            <div class="price" id="total">Total: 60€</div>
+        </div>
+
+        <div class="card">
+            <h2>Reserva ahora</h2>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email">
+
+            <label for="mensaje">Detalles del viaje:</label>
+            <input type="text" id="mensaje" placeholder="Ej: Quiero el paquete Premium del 10 al 15 de agosto">
+
+            <button onclick="enviarReserva()">Enviar por WhatsApp</button>
+        </div>
+    </div>
+
+    <a href="https://wa.me/34600000000" class="whatsapp-btn" target="_blank">💬</a>
+
+    <script>
+        const paquete = document.getElementById('paquete');
+        const dias = document.getElementById('dias');
+        const total = document.getElementById('total');
+
+        function calcularPrecio() {
+            let precioDia = parseFloat(paquete.value);
+            let numDias = parseInt(dias.value) || 1;
+            let precioTotal = precioDia * numDias;
+            total.textContent = `Total: ${precioTotal}€`;
+        }
+
+        paquete.addEventListener('change', calcularPrecio);
+        dias.addEventListener('input', calcularPrecio);
+
+        function enviarReserva() {
+            let nombre = document.getElementById('nombre').value;
+            let email = document.getElementById('email').value;
+            let mensaje = document.getElementById('mensaje').value;
+            let texto = `Hola, soy ${nombre}. Mi email es ${email}. Detalles: ${mensaje}`;
+
+            let numero = "34600000000"; // Cambia a tu número de WhatsApp
+            window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texto)}`, '_blank');
+        }
+
+        calcularPrecio();
+    </script>
+</body>
+</html>
